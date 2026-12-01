@@ -9,6 +9,7 @@ from polars import read_ipc, read_parquet, scan_ipc, scan_parquet
 from framex._dicts import _DATASETS, _LOCAL_CACHES, _LOCAL_CACHES_MAIN_EXT
 from framex._dicts._constants import _EXTENSION, _LOCAL_DIR
 from framex.utils._exceptions import DatasetNotFoundError
+from framex.utils._fetch import _readable
 
 if TYPE_CHECKING:
     from polars import DataFrame, LazyFrame
@@ -88,11 +89,11 @@ def load(
     if check_local:
         # ! breaks if is available in a different format
         if name in _LOCAL_CACHES_MAIN_EXT:
-            frame = loader(_LOCAL_CACHES_MAIN_EXT.get(name), memory_map=False)
+            frame = loader(_readable(_LOCAL_CACHES_MAIN_EXT.get(name)))
         else:
-            frame = loader(_DATASETS.get(name), memory_map=False)
+            frame = loader(_readable(_DATASETS.get(name)))
     else:
-        frame = loader(_DATASETS.get(name), memory_map=False)
+        frame = loader(_readable(_DATASETS.get(name)))
 
     # cache the dataset locally
     if cache and name not in _LOCAL_CACHES:

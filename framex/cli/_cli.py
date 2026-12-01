@@ -24,6 +24,7 @@ from framex.utils._exceptions import (
     DatasetNotFoundError,
     InvalidFormatError,
 )
+from framex.utils._fetch import _readable
 
 # from framex._dicts._constants import _EXTENSION, _LOCAL_DIR
 
@@ -136,7 +137,7 @@ def _get(
         msg = red(f"Dataset `{bold(name)}` not found.")
         raise DatasetNotFoundError(msg)
     else:
-        frame = loader(_REMOTE_DATASETS.get(name))
+        frame = loader(_readable(_REMOTE_DATASETS.get(name)))
 
     # list of all files in the directory
     dir = Path(dir).resolve()
