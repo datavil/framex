@@ -93,6 +93,8 @@ html_js_files = ["custom.js"]
 html_theme_options = {
     "logo": {
         "text": "Framex",
+        "image_light": "_static/framex-mark-light.svg",
+        "image_dark": "_static/framex-mark-dark.svg",
     },
     "default_mode": "light",
     "light_dark_mode_buttons": ["light", "dark"],

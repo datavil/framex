@@ -1,4 +1,9 @@
-[![Banner](https://github.com/datavil/framex/blob/master/.github/framex_banner_narrower.png?raw=true)](https://framex.datavil.org)
+<a href="https://framex.datavil.org">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/datavil/framex/master/.github/framex-logo-dark.svg">
+    <img alt="framex" src="https://raw.githubusercontent.com/datavil/framex/master/.github/framex-logo-light.svg" width="455">
+  </picture>
+</a>
 
 # FrameX
 
