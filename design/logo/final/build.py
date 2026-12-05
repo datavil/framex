@@ -1,7 +1,7 @@
-STYLE = ("<style>.ink{fill:#1c1b19}.line{stroke:#1c1b19}.py{fill:#2485f1}.accent{fill:#e4572e}"
+STYLE = ("<style>.ink{fill:#1c1b19}.line{stroke:#1c1b19}.py{fill:#0161bd}.accent{fill:#ef6505}"
          "@media (prefers-color-scheme: dark){.ink{fill:#f7f5f0}.line{stroke:#f7f5f0}"
-         ".py{fill:#3e95fe}.accent{fill:#f26b43}}</style>")
-THEMES = {"": None, "-light": ("#1c1b19", "#2485f1", "#e4572e"), "-dark": ("#f7f5f0", "#3e95fe", "#f26b43")}
+         ".py{fill:#047df1}.accent{fill:#ff772f}}</style>")
+THEMES = {"": None, "-light": ("#1c1b19", "#0161bd", "#ef6505"), "-dark": ("#f7f5f0", "#047df1", "#ff772f")}
 
 def mark(gap=7, width=24, length=45):
     half = width / 2
