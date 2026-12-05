@@ -1,3 +1,4 @@
+from pathlib import Path
 STYLE = ("<style>.ink{fill:#1c1b19}.line{stroke:#1c1b19}.py{fill:#0161bd}.accent{fill:#ef6505}"
          "@media (prefers-color-scheme: dark){.ink{fill:#f7f5f0}.line{stroke:#f7f5f0}"
          ".py{fill:#047df1}.accent{fill:#ff772f}}</style>")
@@ -10,14 +11,9 @@ def mark(gap=7, width=24, length=45):
     arms = ((-45, "ink"), (45, "accent"), (135, "ink"), (225, "py"))
     return "".join(f'<path class="{name}" transform="translate(60 60) rotate({angle})" d="{path}"/>' for angle, name in arms)
 
-# monoline lowercase "frame x": x-height 40..90, ascender 16
-WORD = ('<g class="line" fill="none" stroke-width="11" stroke-linejoin="round">'
-        '<path d="M14 90V32Q14 18 30 18H36M3 45H34"/>'
-        '<path d="M52 90V40M52 62Q53 45 76 45"/>'
-        '<path d="M89 45H108Q121 45 121 59V90M121 65H101Q88 65 88 75Q88 85 101 85H121"/>'
-        '<path d="M142 90V40M142 59Q143 45 157 45Q171 45 171 59V90M171 59Q172 45 186 45Q200 45 200 59V90"/>'
-        '<path d="M221 65H262Q262 45 242 45Q221 45 221 65Q221 85 243 85H260"/>'
-        '<path d="M279 41L317 89M317 41L279 89"/></g>')
+# wordmarks: Space Grotesk, weight 600, tracking -0.03em (the datavil.org wordmark),
+# baked to paths by bake.py on the old grid: baseline y=90, x-height 40..90
+WORD = Path("wordmark-framex.svgfrag").read_text().strip()
 
 def write(name, box, body):
     for suffix, colors in THEMES.items():
@@ -29,7 +25,7 @@ def write(name, box, body):
         open(f"{name}{suffix}.svg", "w").write(text)
 
 write("framex-mark", "12 12 96 96", mark())
-write("framex-logo", "0 0 455 120", f'<g>{mark()}</g><g transform="translate(130 0)">{WORD}</g>')
+write("framex-logo", "0 0 466 120", f'<g>{mark()}</g><g transform="translate(130 0)">{WORD}</g>')
 write("framex-favicon", "12 12 96 96", mark(gap=5, width=28, length=41))
 
 sheet = '<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1000"><rect width="1000" height="500" fill="#f7f5f0"/><rect y="500" width="1000" height="500" fill="#161513"/>'
